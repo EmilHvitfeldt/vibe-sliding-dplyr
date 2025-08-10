@@ -1,0 +1,345 @@
+/*-- scss:defaults --*/
+
+// Import fonts
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+
+// Disco color palette
+$disco-purple: #8A2BE2;
+$disco-pink: #FF1493;
+$disco-gold: #FFD700;
+$disco-cyan: #00FFFF;
+$disco-orange: #FF4500;
+$disco-lime: #32CD32;
+$disco-magenta: #FF00FF;
+$disco-electric-blue: #0080FF;
+
+// Background gradients
+$background-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+$background-secondary: linear-gradient(45deg, $disco-purple 0%, $disco-pink 100%);
+$background-accent: linear-gradient(90deg, $disco-cyan 0%, $disco-magenta 50%, $disco-gold 100%);
+
+// Typography
+$heading-font: 'Orbitron', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$body-font: 'Exo 2', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$code-font: 'Fira Code', 'Courier New', monospace;
+
+// RevealJS variables
+$backgroundColor: #1a1a2e;
+$mainColor: #ffffff;
+$headingColor: #FFD700;
+$mainFont: $body-font;
+$headingFont: $heading-font;
+$codeFont: $code-font;
+$linkColor: #FF1493;
+$linkColorHover: #FFD700;
+$selectionBackgroundColor: rgba(138, 43, 226, 0.5);
+
+/*-- scss:rules --*/
+
+/*
+ * Disco Theme for RevealJS
+ * A vibrant, retro-inspired theme with neon colors and disco flair
+ */
+
+// Keyframe animations
+@keyframes sparkle {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100px); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+  to { text-shadow: 0 0 30px currentColor, 0 0 40px currentColor, 0 0 50px currentColor; }
+}
+
+@keyframes discoReveal {
+  0% { 
+    opacity: 0; 
+    transform: translateY(20px) scale(0.8);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(180deg);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes rainbow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+// Main slide styling
+.reveal {
+  font-family: $body-font;
+  font-size: 38px;
+  font-weight: 300;
+  color: #ffffff;
+  background: $background-primary;
+  
+  // Add subtle sparkle animation
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(2px 2px at 20px 30px, $disco-gold, transparent),
+      radial-gradient(2px 2px at 40px 70px, $disco-cyan, transparent),
+      radial-gradient(1px 1px at 90px 40px, $disco-pink, transparent),
+      radial-gradient(1px 1px at 130px 80px, $disco-magenta, transparent),
+      radial-gradient(2px 2px at 160px 30px, $disco-lime, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: sparkle 8s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// Headings
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family: $heading-font;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px currentColor;
+  margin-bottom: 0.5em;
+}
+
+.reveal h1 {
+  font-size: 2.5em;
+  font-weight: 900;
+  background: $background-accent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.reveal h2 {
+  font-size: 1.8em;
+  color: $disco-gold;
+  text-shadow: 0 0 30px $disco-gold;
+}
+
+.reveal h3 {
+  font-size: 1.4em;
+  color: $disco-cyan;
+  text-shadow: 0 0 20px $disco-cyan;
+}
+
+// Links
+.reveal a {
+  color: $disco-pink;
+  text-decoration: none;
+  text-shadow: 0 0 10px $disco-pink;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    color: $disco-gold;
+    text-shadow: 0 0 15px $disco-gold;
+    transform: scale(1.05);
+  }
+}
+
+// Code styling
+.reveal pre {
+  display: block;
+  position: relative;
+  width: 90%;
+  margin: 20px auto;
+  text-align: left;
+  font-size: 0.65em;
+  font-family: $code-font;
+  line-height: 1.4em;
+  word-wrap: break-word;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid $disco-purple;
+  border-radius: 10px;
+  box-shadow: 
+    0 0 20px rgba($disco-purple, 0.5),
+    inset 0 0 20px rgba($disco-cyan, 0.1);
+  padding: 20px;
+  overflow: auto;
+  max-height: 600px;
+}
+
+.reveal code {
+  font-family: $code-font;
+  background: rgba($disco-purple, 0.2);
+  color: $disco-cyan;
+  border-radius: 4px;
+  padding: 2px 6px;
+  border: 1px solid rgba($disco-cyan, 0.3);
+}
+
+.reveal pre code {
+  display: block;
+  padding: 5px;
+  overflow: auto;
+  max-height: 400px;
+  word-wrap: normal;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+}
+
+// Lists
+.reveal ul,
+.reveal ol {
+  display: inline-block;
+  margin-left: 1em;
+  
+  li {
+    margin-bottom: 0.5em;
+    
+    &::before {
+      content: "✨";
+      margin-right: 0.5em;
+      color: $disco-gold;
+    }
+  }
+}
+
+.reveal ol li::before {
+  content: counter(item) "💫";
+  counter-increment: item;
+}
+
+// Fragments
+.reveal .fragment {
+  &.visible {
+    animation: discoReveal 0.6s ease-in;
+  }
+}
+
+// Columns
+.reveal .columns {
+  display: flex;
+  gap: 2em;
+  
+  .column {
+    flex: 1;
+    padding: 1em;
+    background: rgba($disco-purple, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba($disco-pink, 0.3);
+    box-shadow: 0 0 15px rgba($disco-pink, 0.2);
+  }
+}
+
+// Progress bar
+.reveal .progress {
+  color: $disco-gold;
+  background: rgba(0, 0, 0, 0.3);
+  
+  span {
+    background: linear-gradient(90deg, $disco-pink 0%, $disco-gold 50%, $disco-cyan 100%);
+    box-shadow: 0 0 10px currentColor;
+  }
+}
+
+// Slide numbers
+.reveal .slide-number {
+  background: rgba($disco-purple, 0.8);
+  color: $disco-gold;
+  border: 2px solid $disco-gold;
+  border-radius: 15px;
+  padding: 5px 10px;
+  font-family: $heading-font;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba($disco-gold, 0.5);
+}
+
+// Speaker notes indicator
+.reveal aside.notes {
+  background: rgba($disco-purple, 0.9);
+  border: 1px solid $disco-pink;
+  border-radius: 8px;
+}
+
+// Incremental lists get extra disco flair
+.reveal .incremental > * {
+  opacity: 0.3;
+  
+  &.visible {
+    opacity: 1;
+    color: $disco-gold;
+    text-shadow: 0 0 10px $disco-gold;
+  }
+}
+
+// Strong and emphasis
+.reveal strong,
+.reveal b {
+  color: $disco-pink;
+  font-weight: 600;
+  text-shadow: 0 0 10px $disco-pink;
+}
+
+.reveal em,
+.reveal i {
+  color: $disco-cyan;
+  font-style: italic;
+  text-shadow: 0 0 8px $disco-cyan;
+}
+
+// Tables (if any)
+.reveal table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid $disco-purple;
+  border-radius: 10px;
+  overflow: hidden;
+  
+  th {
+    background: linear-gradient(45deg, $disco-purple, $disco-pink);
+    color: white;
+    font-weight: 600;
+    padding: 0.6em;
+    border-bottom: 2px solid $disco-gold;
+  }
+  
+  td {
+    padding: 0.6em;
+    border-bottom: 1px solid rgba($disco-cyan, 0.3);
+  }
+  
+  tr:nth-child(even) {
+    background: rgba($disco-purple, 0.1);
+  }
+}
+
+// Custom disco elements
+.disco-highlight {
+  background: linear-gradient(45deg, $disco-pink, $disco-gold, $disco-cyan);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  animation: rainbow 3s linear infinite;
+}
+
+// Special title slide
+.reveal .slides section:first-child {
+  background: radial-gradient(circle at center, rgba($disco-purple, 0.3) 0%, rgba($disco-pink, 0.2) 50%, transparent 100%);
+  border-radius: 20px;
+  padding: 2em;
+  border: 2px solid rgba($disco-gold, 0.3);
+  box-shadow: 0 0 50px rgba($disco-pink, 0.3);
+}
